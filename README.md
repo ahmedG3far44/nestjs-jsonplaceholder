@@ -6,10 +6,29 @@ The same public [JSONPlaceholder](https://jsonplaceholder.typicode.com) proxy AP
 
 - Node.js >= 20 (uses the built-in `fetch` API)
 
+## Environment Variables
+
+Copy the committed `.env.example` file to `.env` to configure the server locally:
+
+```bash
+cp .env.example .env
+# PowerShell: Copy-Item .env.example .env
+```
+
+`.env` is listed in `.gitignore` and is never committed; only `.env.example` is tracked.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `3000` | Port the NestJS server listens on |
+| `JSONPLACEHOLDER_BASE_URL` | `https://jsonplaceholder.typicode.com` | Upstream JSONPlaceholder host (can point to a local mock) |
+
+Values are loaded automatically via `dotenv/config` in `src/main.ts`.
+
 ## Getting Started
 
 ```bash
 npm install
+cp .env.example .env
 npm run build
 npm start
 ```
@@ -20,7 +39,7 @@ Or for development with automatic reload:
 npm run dev
 ```
 
-The server listens on `http://localhost:3000` by default. Copy `.env.example` to `.env` to customize `PORT` or the upstream URL.
+The server listens on `http://localhost:3000` by default.
 
 ## Routes
 
