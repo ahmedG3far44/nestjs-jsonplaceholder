@@ -22,6 +22,7 @@ export class AppController {
       upstream: UPSTREAM_BASE_URL,
       endpoints,
       notes: 'Each resource supports optional query filters (e.g. ?_limit=5, ?userId=1) and /:id lookups.',
+      health:"app is running correct"
     };
   }
 
